@@ -9,7 +9,7 @@ class TranslationDataset(Dataset):
     def __init__(self, data_path):
         super().__init__()
         self.data_path = check_json_path(data_path)
-        self.data = load_json_data(self.data_path)
+        self.data = load_json_data(self.data_path)  # -> list[dict]
 
     def __len__(self):
         return len(self.data)

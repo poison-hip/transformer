@@ -1,6 +1,6 @@
 # Transformer
 
-这是一个基于 PyTorch 的简化版 Transformer 练习项目，当前代码包含模型定义、JSON 数据加载和批处理拼接逻辑，适合继续往训练脚本方向扩展。
+这是一个基于 PyTorch 的简化版 Transformer 练习项目，当前代码已经包含模型定义、JSON 数据加载、批处理拼接和基础训练脚本。
 
 ## Project Structure
 
@@ -10,6 +10,10 @@
   数据集和批处理逻辑，包含 `TranslationDataset` 和 `collate_fn`。
 - `utils.py`
   数据文件检查和 JSON 数据加载工具函数。
+- `train.py`
+  训练入口脚本，负责解析命令行参数、构建数据集和 `DataLoader`、初始化模型、执行训练并保存权重。
+- `sample_data.json`
+  根目录下的示例 token-id 数据，可直接用于跑通训练流程。
 
 ## Model Overview
 
@@ -77,6 +81,42 @@
 - `load_json_data`
   读取 JSON 数据，并验证最外层是否为 `list`，每条样本是否为包含 `src` 和 `tgt` 的字典。
 
+## Training
+
+可以直接使用根目录下的 `sample_data.json` 测试训练流程：
+
+```bash
+python3 train.py \
+  --data_path sample_data.json \
+  --src_vocab_size 40 \
+  --tgt_vocab_size 30
+```
+
+当前 `train.py` 支持的主要参数：
+
+- `--data_path`
+  训练数据 JSON 路径。
+- `--batch_size`
+  批大小。
+- `--epochs`
+  训练轮数。
+- `--lr`
+  学习率。
+- `--optim`
+  优化器，可选 `SGD` 或 `Adam`。
+- `--src_vocab_size`
+  源词表大小。
+- `--tgt_vocab_size`
+  目标词表大小。
+- `--save_dir`
+  模型保存目录。
+
+训练结束后，模型参数会默认保存到：
+
+```text
+checkpoint/last.pt
+```
+
 ## Minimal Usage
 
 ```python
@@ -109,10 +149,11 @@ for batch in loader:
 - JSON 数据读取
 - 变长序列 batch padding
 - encoder 和 decoder 所需 mask 构造
+- 基础训练脚本
+- 示例训练数据
 
 还可以继续补充：
 
-- 训练脚本
 - 损失函数与优化器配置
 - 词表和 tokenizer
 - 验证与推理脚本
